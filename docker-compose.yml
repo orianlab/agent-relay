@@ -1,0 +1,22 @@
+services:
+  agent-relay:
+    image: orianlab/agent-relay:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: orian-agent-relay
+    restart: unless-stopped
+    env_file:
+      - ../../.env
+    environment:
+      AGENT_RELAY_DB: /app/state/mail.sqlite
+      AGENT_RELAY_PEER: ${AGENT_RELAY_PEER}
+      AGENT_RELAY_TOKEN: ${AGENT_RELAY_TOKEN}
+    volumes:
+      - ./config:/app/config
+      - state:/app/state
+
+volumes:
+  state:
+    external: true
+    name: state
